@@ -1,0 +1,1318 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BearWeb 离线版</title>
+<script>(function(){try{var el=document.documentElement,t=el.dataset.theme;if(t!=='dark'&&t!=='light'){t=localStorage.getItem('bw_theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}el.dataset.theme=t;}}catch(e){}})();</script>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --panel:#f1f2f5; --panel2:#f6f3ec;
+  --txt:#1f2328; --txt2:#3c4043; --muted:#5f6368; --faint:#9aa0a6;
+  --line:#e8eaef; --line2:#f0f1f4;
+  --accent:#e8a317; --accent2:#f2b544; --on-accent:#2a1d00;
+  --link:#1a5ec8; --hl:#b06000;
+  --chip-bg:#f5f3ee; --chip-tx:#7a6a45;
+  --shadow:0 1px 2px rgba(28,31,36,.07);
+  --shadow2:0 8px 24px rgba(28,31,36,.10);
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  --bg:#121316; --card:#1b1d22; --panel:#23262c; --panel2:#26241d;
+  --txt:#eceef1; --txt2:#c9cdd3; --muted:#9aa0a6; --faint:#7b8189;
+  --line:#2b2e35; --line2:#22252b;
+  --accent:#f2b544; --accent2:#e8a317; --on-accent:#2a1d00;
+  --link:#7db2f7; --hl:#f0a868;
+  --chip-bg:#26282e; --chip-tx:#d8c9a3;
+  --shadow:0 1px 2px rgba(0,0,0,.4);
+  --shadow2:0 8px 24px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;max-width:100%;overflow-x:hidden}
+body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--txt);background:var(--bg);-webkit-font-smoothing:antialiased}
+::selection{background:rgba(232,163,23,.25)}
+.wrap{width:100%;max-width:760px;margin:0 auto;padding:0 16px}
+header{padding:16px 0 10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);backdrop-filter:blur(10px);z-index:5}
+.brand-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.brand{flex:1 1 auto;min-width:0;overflow:hidden;font-size:19px;font-weight:700;color:var(--txt);letter-spacing:.3px;cursor:pointer}
+.brand i{color:var(--accent);font-style:normal}
+.brand span{font-weight:400;font-size:12px;color:var(--faint);margin-left:8px}
+.theme-btn{flex:0 0 auto;margin-left:auto;display:inline-grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--muted);font-size:17px;cursor:pointer}
+.theme-btn:active{opacity:.8}
+.theme-btn:hover{border-color:var(--accent);color:var(--txt)}
+form{margin:10px 0 8px;display:flex;gap:8px;min-width:0}
+form button{flex:0 0 auto}
+.onlinebar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.onlinebar button{font-size:12.5px;padding:6px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--txt2)}
+.onlinebar button:hover{border-color:var(--accent)}
+input{flex:1;min-width:0;font:16px/1.4 inherit;padding:11px 14px;border:1px solid var(--line);border-radius:22px;outline:none;background:var(--panel);color:var(--txt)}
+input:focus{border-color:var(--accent);background:var(--card);box-shadow:0 0 0 3px rgba(232,163,23,.15)}
+button{font:15px inherit;padding:10px 18px;border:0;border-radius:22px;background:var(--accent);color:var(--on-accent);font-weight:600}
+button:active{opacity:.85}
+.meta{font-size:13px;color:var(--muted);padding:8px 0}
+.favexp{padding:0 0 10px}
+.hclr{border:0 !important;background:transparent !important;color:var(--muted) !important;font-size:12px !important;padding:6px 8px !important;cursor:pointer;text-decoration:underline}
+.favexp button{font-size:13px;padding:5px 12px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--txt2);cursor:pointer}
+.favexp button:hover{background:var(--panel)}
+.item{padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow);margin-bottom:12px}
+.item h3{margin:0 0 4px;font-size:17px;font-weight:500;line-height:1.45}
+.item h3 a{color:var(--link);text-decoration:none;overflow-wrap:anywhere}
+.item h3 a:active{opacity:.7}
+.src{font-size:12.5px;color:var(--muted);margin:0 0 5px;overflow-wrap:anywhere}
+.snip{font-size:14.5px;color:var(--txt2);margin:0;overflow-wrap:anywhere}
+.snip em{font-style:normal;color:var(--hl);font-weight:600}
+.body{font-size:15px;color:var(--txt2);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);display:none;white-space:pre-wrap}
+.body.open{display:block}
+.toggle{font-size:13px;color:var(--accent);background:none;border:0;padding:4px 0;margin-top:4px;cursor:pointer}
+footer{padding:22px 0 40px;font-size:12.5px;color:var(--faint);text-align:center;line-height:1.8}
+.empty{padding:40px 0;text-align:center;color:var(--muted);font-size:15px}
+.chips{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:var(--chip-bg);color:var(--chip-tx);font-weight:400;font-size:13.5px;padding:6px 12px;border-radius:14px;cursor:pointer;border:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;padding:8px 0;flex-wrap:wrap}
+.bar .meta{padding:0;margin:0;min-width:0}
+.sorts{display:flex;gap:6px;flex:0 0 auto;flex-wrap:wrap;max-width:100%}
+select{font:12.5px inherit;color:var(--chip-tx);background:var(--chip-bg);border:0;border-radius:12px;padding:4px 6px;outline:none}
+.sorts button{background:var(--chip-bg);color:var(--chip-tx);font-weight:400;font-size:12.5px;padding:4px 11px;border-radius:12px;cursor:pointer}
+.sorts button.on{background:var(--accent);color:var(--on-accent);font-weight:600}
+.src a.site{color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--line)}
+#more{display:none;width:100%;margin:16px 0 0;background:var(--chip-bg);color:var(--chip-tx);font-weight:500;font-size:14px;padding:11px;border-radius:14px}
+.trust{font-size:12px;color:var(--faint);padding:2px 0 6px}
+#rel{margin:20px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+#rel::before{content:"相关搜索";display:block;font-size:12.5px;color:var(--faint);margin-bottom:8px}
+#rel:empty{display:none}
+.hist{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sites{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0}
+.sites button{background:var(--chip-bg);border:0;color:var(--txt2);font-weight:400;font-size:13.5px;padding:8px 13px;border-radius:15px;cursor:pointer}
+.sites button i{font-style:normal;color:var(--faint);margin-left:7px;font-size:12px}
+.hist b{font-size:12.5px;color:var(--faint);font-weight:400}
+.hist button{background:var(--card);border:1px solid var(--line);color:var(--muted);font-weight:400;font-size:13px;padding:5px 11px;border-radius:13px;cursor:pointer}
+#top{position:fixed;right:16px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  border:none;background:var(--accent);color:var(--on-accent);font-size:20px;line-height:1;cursor:pointer;
+  box-shadow:var(--shadow2);display:none;z-index:20}
+#top.on{display:block}
+button.fav{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:14px;
+  padding:4px 10px;font-size:12px;margin-left:8px;cursor:pointer}
+button.fav:active{background:var(--panel2)}
+.body .hint{margin-top:10px;color:var(--faint);font-size:12px}
+.loose{margin:12px 0;padding:9px 12px;background:var(--panel2);border:1px solid var(--line);
+  border-radius:12px;color:var(--chip-tx);font-size:13px;line-height:1.5}
+@media(max-width:640px){
+  .brand span{display:none}
+  .item{padding:14px;border-radius:14px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand-row">
+  <div class="brand" id="brand" title="回到首页">🐻 <i>Bear</i>Web <span>离线版 · 断网也能搜</span></div>
+  <button id="themebtn" class="theme-btn" type="button" title="切换深色 / 浅色" aria-label="切换主题">🌙</button>
+</div>
+    <form onsubmit="return go(event)">
+      <input id="q" placeholder="搜点什么…" autocomplete="off" autofocus maxlength="120" inputmode="search" enterkeyhint="search">
+      <button type="submit">搜索</button>
+    </form>
+    <div class="onlinebar">
+      <button type="button" onclick="onlineSearch('baidu')">百度搜全网</button>
+      <button type="button" onclick="onlineSearch('bing')">Bing 搜全网</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="chips" id="chips"></div>
+  <div class="hist" id="hist"></div>
+  <div class="bar">
+    <div class="meta" id="meta"></div>
+    <div class="sorts" id="sorts">
+      <select id="range" title="时间范围">
+        <option value="0">全部</option>
+        <option value="7">7 天</option>
+        <option value="30">30 天</option>
+        <option value="90">90 天</option>
+        <option value="365">近一年</option>
+      </select>
+      <button id="sitebtn">站点</button><button id="favbtn">收藏</button>
+      <button data-s="rel" class="on">相关度</button><button data-s="time">时间</button>
+    </div>
+  </div>
+  <div id="list"><div class="empty">正在解压离线索引…</div></div>
+  <button id="more">加载更多</button>
+  <div class="chips" id="rel"></div>
+</main>
+<footer id="foot"></footer>
+<button id="top" title="回到顶部">↑</button>
+<script>
+/* 数据占位：bearweb mini 会把下面这一行换成 DOC / IX / GEN */
+var BLOB="__DATA__";
+/* 数据（DOC/IX/TI）都是压缩后内联的，解开要几十毫秒，这期间先让页面等着 */
+var DOC = [], IX = {}, TI = {}, GEN = "";
+var T = document, curQ = '';
+function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+/* 和 C 侧完全一致的分词：连续汉字取二字组，英文数字取长度≥2 的整词。
+   规则一旦不一致，离线索引就查不到东西。 */
+function tok(q){
+  var out=[], s=q.toLowerCase(), i=0, n=s.length;
+  var cjk=/[\u3400-\u4dbf\u4e00-\u9fff]/;
+  var word='';
+  function flushW(){ if(word.length>=2) out.push(word); word=''; }
+  var run='';
+  function flushR(){
+    if(run.length>=2){ for(var k=0;k+2<=run.length;k++) out.push(run.substr(k,2)); }
+    else if(run.length===1) out.push(run);
+    run='';
+  }
+  for(i=0;i<n;i++){
+    var ch=s[i];
+    if(cjk.test(ch)){ flushW(); run+=ch; }
+    else if(/[a-z0-9]/.test(ch)){ flushR(); word+=ch; }
+    else { flushR(); flushW(); }
+  }
+  flushR(); flushW();
+  // 去重
+  var seen={}, r=[];
+  for(i=0;i<out.length;i++) if(!seen[out[i]]){ seen[out[i]]=1; r.push(out[i]); }
+  return r;
+}
+function hl(text, terms){
+  var t = esc(text);
+  if(!terms.length) return t;
+  var pat = terms.filter(x=>x.length>=1).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
+  if(!pat) return t;
+  try { return t.replace(new RegExp('('+pat+')','gi'), '<em>$1</em>'); } catch(e){ return t; }
+}
+/* 摘要取命中词周围那段：不少站的正文开头是导航条（"首页 IT圈 最会买 设置…"），
+   直接截前 160 字只能看到菜单。 */
+/* 摘要围绕命中词，但跳过正文开头那段站点模板：
+   量子位的正文第一句往往是"扫码关注量子位 MEET大会 … 来源：量子位"，
+   命中词在标题重述里就出现一次，直接取就会出现一整段导航。 */
+/* 正文开头常挂着站点导航：爱范儿是「\n干翻 ChatGPT\n合作\n内容投稿\n下载客户端…」，
+   量子位是「寺 量子位 | 公众号 QbitAI」。共同点是一堆很短的片段，用换行或空格串起来，
+   中间一个句号都没有。按分隔符切开，找到第一段正常长度的正文，从那里开始读。 */
+function stripNav(b){
+  /* 爱范儿每篇开头都有「用微信扫码将网页分享到微信」，紧贴着正文第一句，
+     中间没有句号——按"有句号就是正文"的规则它会漏过去，只能点名切掉。 */
+  var NAV = ['用微信扫码将网页分享到微信', '微信扫码将网页分享到微信', '扫码将网页分享到微信',
+             '扫码分享到微信', '分享到微信打开'];
+  /* 整篇都清，不只是开头：摘要往往从命中词往前退 30 字开始，
+     那句分享语刚好落在中间，只判开头会漏。 */
+  for(var q = 0; q < NAV.length; q++){
+    if(b.indexOf(NAV[q]) >= 0) b = b.split(NAV[q]).join(' ');
+  }
+  if(/[。！？]/.test(b.slice(0, 70))) return b;
+  var re = /[\n \u00a0\u3000]+/g, last = 0, m;
+  while((m = re.exec(b)) !== null){
+    var seg = b.slice(last, m.index);
+    if(seg.length > 30) return b.slice(last);
+    last = m.index + m[0].length;
+  }
+  return b;
+}
+function snipAround(body, terms, len){
+  body = stripNav(body);
+  var low = body.toLowerCase(), hit = [];
+  for(var i=0;i<terms.length;i++){
+    var t = terms[i].toLowerCase(), p = low.indexOf(t);
+    while(p >= 0 && hit.length < 40){ hit.push(p); p = low.indexOf(t, p + t.length); }
+  }
+  if(!hit.length) return body.slice(0, len);
+  hit.sort(function(a,b){ return a-b; });
+  /* 站点模板往往有 200–400 字节（量子位"首页 资讯 智能车 智库 活动 MEET大会 AIGC
+     扫码关注量子位"），优先跳到 300 之后；没有就退 120，再没有用第一个 */
+  var best = hit[0];
+  for(var j=0;j<hit.length;j++){ if(hit[j] >= 300){ best = hit[j]; break; } }
+  if(best === hit[0]) for(var j2=0;j2<hit.length;j2++){ if(hit[j2] >= 120){ best = hit[j2]; break; } }
+  /* 命中词全都挤在正文开头（标题在正文里被重述一遍），而开头又确实是导航栏：
+     看前 400 字节有没有模板特征，有的话直接跳到第一个句号之后。 */
+  if(best < 300){
+    var head = body.slice(0, 400);
+    if(/首页|扫码关注|来源：|Skip to|登录|注册|设为首页/.test(head)){
+      var st = body.indexOf('。');
+      if(st > 0 && st < 700) best = st + 1;
+    }
+  }
+  var start = best > 30 ? best - 30 : 0;
+  /* 起点若落在半个词里，往前找一个空格/标点断开 */
+  if(start > 0){
+    for(var b=0;b<12 && start>0;b++){
+      var ch = body.charAt(start);
+      if(ch === ' ' || ch === '，' || ch === '。' || ch === '：' || ch === '、') { start++; break; }
+      start--;
+    }
+  }
+  return (start ? '…' : '') + body.slice(start, start + len);
+}
+
+var sortMode = 'rel', lastIds = [], lastTerms = [], lastQ = '', shown = 0, PAGE = 50;
+/* 当前是什么视图：sites=站点列表，fav=收藏夹。工具条上的排序/时间范围在别的视图里
+   按了只会胡乱跳回首页，所以得知道自己在哪 */
+var viewMode = '';
+var rangeDays = 0;   /* 0=全部，30/90/365=最近这些天 */
+
+/* 从 GEN（数据生成日）往前推 n 天，返回 YYYY-MM-DD */
+function genMinusDays(n){
+  var p = (GEN || '2026-12-15').split('-');
+  var d = new Date(+p[0], +p[1] - 1, +p[2]);
+  d.setDate(d.getDate() - n);
+  var m = d.getMonth() + 1, dd = d.getDate();
+  return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (dd < 10 ? '0' : '') + dd;
+}
+
+/* site:xxx 从查询里摘出来——离线库每篇都有站点字段，过滤是现成的，
+   不利用就白存了。剩下的部分才是检索词。 */
+function parseQ(q){
+  var site = '', parts = [], not = [], must = [];
+  q.split(/\s+/).forEach(function(w){
+    if(!w) return;
+    /* 纯标点的词直接丢掉：`---` / `+++` / `...` 原来会被当成"排除 --"或"必含 ++"，
+       结果搜 `---` 返回 4823 条（= 全库去掉含 -- 的文章），纯属胡说。 */
+    if(!/[0-9A-Za-z\u4e00-\u9fff]/.test(w)) return;
+    if(/^site:/i.test(w)){
+      /* 抄 URL 过来常带 https:// 和末尾的 /：site:https://www.qbitai.com/ 也要认 */
+      site = w.slice(5).toLowerCase().replace(/^https?:\/\//, '');
+      var sl = site.indexOf('/');
+      if(sl >= 0) site = site.slice(0, sl);
+    }
+    else if(w.length > 1 && (w.charAt(0) === '-' || w.charAt(0) === '－')) not.push(w.slice(1));
+    else if(w.length > 1 && (w.charAt(0) === '+' || w.charAt(0) === '＋')) must.push(w.slice(1));
+    else parts.push(w);
+  });
+  return {site: site, text: parts.join(' '), not: not, must: must};
+}
+
+function siteMatch(host, site){
+  host = (host||'').toLowerCase();
+  site = (site||'').toLowerCase();
+  if(!site) return true;
+  if(host === site) return true;
+  if(site.indexOf('.') >= 0){
+    return host.length > site.length && host[host.length - site.length - 1] === '.' &&
+           host.slice(host.length - site.length) === site;
+  }
+  return host.split('.').some(function(label){ return label === site; });
+}
+
+/* 收藏：localStorage 存 url 数组。离线的意义就是"随手存下来，断网还能翻"，
+   所以不联网、不上传，只在本机。 */
+var FAV = (function(){
+  try { return JSON.parse(localStorage.getItem('bw_fav') || '[]'); } catch(e){ return []; }
+})();
+function favHas(u){ return FAV.indexOf(u) >= 0; }
+function favSave(){ try { localStorage.setItem('bw_fav', JSON.stringify(FAV)); } catch(e){} }
+function favToggle(u){
+  var i = FAV.indexOf(u);
+  if(i >= 0) FAV.splice(i, 1); else FAV.unshift(u);
+  favSave();
+  return i < 0;
+}
+
+function itemsHtml(ids, terms, from, to){
+  var html = '', cache = {};
+  for(var k=from;k<to;k++){
+    var id = ids[k], d = DOC[id];
+    if(!d) continue;
+    var snip = snipAround(d[4] || '', terms, 150);
+    html += '<div class="item">' +
+      '<h3><a href="' + esc(d[1]) + '" target="_blank" rel="noopener noreferrer">' + hl(d[0], terms) + '</a></h3>' +
+      '<div class="src"><a class="site" href="#" data-site="' + esc(d[2]) + '">' + esc(d[2]) + '</a>' +
+        (d[3] ? ' · ' + esc(d[3]) : '') + '</div>' +
+      /* 首页（没有检索词）原来一条摘要都不给，只有标题，看着空。
+         没词就从正文头一句取，正好当信息流用。 */
+      (terms.length ? '<p class="snip">' + hl(snip, terms) + '…</p>'
+                    : (d[4] ? (function(t){
+                          /* 各家正文开头都挂着一坨导航（IT之家「首页 IT圈 最会买…」、
+                             雷峰「您正在使用IE低版浏览器…」），stripNav 只能治开头那种
+                             短片段堆。首页没有命中词可依附，就直接跳过头 350 字节取中段——
+                             反正摘要只是让人判断这篇要不要点。 */
+                          /* 正文开头已经在 C 侧剥掉导航了，这儿直接从头上取 */
+                          var seg = stripNav(t.slice(0, 110));
+                          return '<p class="snip">' + hl(seg, terms) + '…</p>';
+                        })(d[4]) : '')) +
+      '<button class="toggle">看全文</button>' +
+      '<button class="fav" data-url="' + esc(d[1]) + '">' + (favHas(d[1]) ? '★ 已收藏' : '☆ 收藏') + '</button>' +
+      '<div class="body">' + esc(d[4]) +
+        '<div class="hint">—— 本地只存了开头，点上面的标题看全篇</div></div>' +
+    '</div>';
+  }
+  return html;
+}
+
+function render(ids, terms, q, fixes, loose){
+  var it = T.getElementById('items') || T.getElementById('list');
+  var more = T.getElementById('more');
+  lastIds = ids; lastTerms = terms; lastQ = q; shown = 0;
+  T.getElementById('rel').innerHTML = '';
+  if(!ids.length){
+    var tip = '';
+    if(fixes && fixes.length){
+      tip = '<div style="margin-top:14px">你是不是要找：';
+      for(var fi=0;fi<fixes.length;fi++)
+        tip += '<button class="sug" data-q="' + esc(fixes[fi]) + '">' + esc(fixes[fi]) + '</button>';
+      tip += '</div>';
+    }
+    it.innerHTML = '<div class="empty">没有找到「' + esc(q) + '」的离线内容<br>' +
+      '<span style="font-size:13px">本地只有 ' + DOC.length + ' 篇' + (tip ? '' : '，换个词试试') + '</span>' + tip + '</div>';
+    more.style.display = 'none';
+    T.getElementById('meta').textContent = '';
+    return;
+  }
+  shown = Math.min(ids.length, PAGE);
+  it.innerHTML = itemsHtml(ids, terms, 0, shown);
+  more.style.display = ids.length > shown ? 'block' : 'none';
+  more.textContent = '加载更多（还有 ' + (ids.length - shown) + ' 条）';
+  T.getElementById('meta').textContent = (q && q !== '最新' ? '约 ' + ids.length + ' 条 · ' : ids.length + ' 篇 · ') + q;
+  /* 提示不能塞进 meta：那行跟工具条并排，一长就把下拉框挤成竖排。
+     单独一行放在结果上方。 */
+  if(loose){
+    var lwords = (lastQ || '').trim().split(/\s+/).filter(Boolean);
+    var ltext = lwords.length <= 1
+      ? '未找到完整匹配「' + esc(lastQ || '') + '」，下面列出的是部分字词相关结果。'
+      : '没找到同时含「' + lwords.map(esc).join('」「') + '」的文章，下面列出的是' +
+        (lwords.length >= 3 ? '只含其中大部分词的' : '只含其中一部分的') + '。';
+    it.insertAdjacentHTML('afterbegin', '<div class="loose">' + ltext + '</div>');
+  }
+  /* 有结果时也可能有"拼错的词"：搜「大模形」会被二字组拆成「大模」「模形」，
+     前者能命中所以不算零结果，但真正想找的是「大模型」。缺词的查询照样跑纠错，
+     给出建议摆在最上面。 */
+  if(fixes && fixes.length && ids.length){
+    var fh = '<div class="loose">你是不是要找：';
+    for(var fz = 0; fz < fixes.length && fz < 3; fz++)
+      fh += '<button class="sug" data-q="' + esc(fixes[fz]) + '">' + esc(fixes[fz]) + '</button> ';
+    it.insertAdjacentHTML('afterbegin', fh + '</div>');
+  }
+
+  /* 相关搜索 */
+  var relBox = T.getElementById('rel');
+  var rel = terms.length ? related(ids, terms) : [];
+  relBox.innerHTML = rel.map(function(x){
+    return '<button data-q="' + esc(x[0]) + '">' + esc(x[0]) + '</button>';
+  }).join('');
+}
+
+function sortIds(ids, scoreFn){
+  if(sortMode === 'time'){
+    ids.sort(function(a,b){ return (DOC[b][3]||'').localeCompare(DOC[a][3]||'') || (a - b); });
+  } else {
+    ids.sort(function(a,b){ return scoreFn(b) - scoreFn(a); });
+  }
+  return ids;
+}
+
+/* ---------- 零结果纠错 ----------
+   离线库里 12 万个词条，都是二字组。查询词查不到时，在"同样两个字"的词里
+   找只差一个字的（汉明距离 1），按文档数排序。手机上扫一遍 12 万 key 大约
+   30–60ms，只在零结果时跑，用户感觉不到。 */
+/* 两个词差几个字符（Damerau 距离：相邻字母对调算 1 步，opneai→openai） */
+function editDist(a, b, max){
+  var n = a.length, m = b.length;
+  if(Math.abs(n - m) > max) return max + 1;
+  var d = [], i, j;
+  for(i = 0; i <= n; i++){ d[i] = [i]; }
+  for(j = 0; j <= m; j++){ d[0][j] = j; }
+  for(i = 1; i <= n; i++){
+    var rowMin = 99;
+    for(j = 1; j <= m; j++){
+      var cost = a.charAt(i-1) === b.charAt(j-1) ? 0 : 1;
+      var v = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + cost);
+      if(i > 1 && j > 1 && a.charAt(i-1) === b.charAt(j-2) && a.charAt(i-2) === b.charAt(j-1))
+        v = Math.min(v, d[i-2][j-2] + cost);
+      d[i][j] = v;
+      if(v < rowMin) rowMin = v;
+    }
+    if(rowMin > max) return max + 1;
+  }
+  return d[n][m];
+}
+function altWords(w){
+  /* 英文词：以前只认两字中文，Deepsek / opneai 拼错了直接"没找到"。
+     长度 4~5 容 1 个错，6 以上容 2 个（deepsek→deepseek、inteligence→intelligence）。 */
+  if(/^[a-z0-9]+$/.test(w) && w.length >= 4){
+    var max = w.length <= 5 ? 1 : 2;
+    var ro = [], keys2 = Object.keys(IX);
+    for(var q2 = 0; q2 < keys2.length; q2++){
+      var k2 = keys2[q2];
+      if(k2.length < w.length - 2 || k2.length > w.length + 2) continue;
+      if(!/^[a-z0-9]+$/.test(k2)) continue;
+      var dd = editDist(w, k2, max);
+      if(dd > 0 && dd <= max) ro.push([k2, dd, IX[k2].length]);
+    }
+    ro.sort(function(a,b){ return a[1] - b[1] || b[2] - a[2]; });
+    return ro.slice(0, 4);
+  }
+  if(w.length !== 2) return [];
+  var out = [], keys = Object.keys(IX);
+  for(var i=0;i<keys.length;i++){
+    var k = keys[i];
+    if(k.length !== 2 || k === w) continue;
+    var d = (k[0] === w[0] ? 0 : 1) + (k[1] === w[1] ? 0 : 1);
+    if(d === 1) out.push([k, IX[k].length]);
+  }
+  out.sort(function(a,b){ return b[1] - a[1]; });
+  return out.slice(0, 4);
+}
+
+function fixQuery(q, terms, tryAll){
+  /* 只替换真的查不到的那个词，别把正常词也改了。
+     tryAll：整句退回到"只含一部分"的宽松模式时，每个词都可以试着改——
+     「大模形」被切成「大模」「模形」，两个都在词表里（规模形成），
+     按"查不到才改"永远轮不到它，可用户想找的分明是「大模型」。 */
+  var cands = [];
+  for(var i=0;i<terms.length;i++){
+    if(IX[terms[i]] && !tryAll) continue;
+    if(terms[i].length < 2) continue;
+    var alts = altWords(terms[i]);
+    for(var j=0;j<alts.length && j<3;j++) cands.push({from: terms[i], to: alts[j][0], n: alts[j][1]});
+  }
+  /* 候选按"改完这个词有多常见"排：大模形会同时给出「大模型」和「规模形」，
+     后者把大模改成规模也能凑出标题，但没人会这么写。 */
+  cands.sort(function(a,b){ return (b.n||0) - (a.n||0); });
+  var out = [];
+  /* 手滑把一个字连着敲了两遍（英伟达达 / 大模型型）：不是错别字，是叠字，
+     把它折成单字试试，能搜到就直接排第一个 */
+  var dfix = q.replace(/([\u4e00-\u9fff])\1+/g, '$1');
+  if(dfix !== q && dfix){
+    var td = tok(dfix), dok = td.length > 0, dtl = null;
+    for(var dj = 0; dj < td.length && dok; dj++){
+      if(!IX[td[dj]]){ dok = false; break; }
+      var dtp = TI[td[dj]];
+      if(!dtp){ dok = false; break; }
+      var da = dtp.split(',');
+      dtl = dtl ? dtl.filter(function(x){ return da.indexOf(x) >= 0; }) : da;
+      if(!dtl.length){ dok = false; break; }
+    }
+    if(dok && dtl && dtl.length) out.push(dfix);
+  }
+  for(var c=0;c<cands.length;c++){
+    /* 原句里可能是 Deepsek，词表里是 deepsek——不分大小写找位置，原样换回去 */
+    var lq = q.toLowerCase(), at = lq.indexOf(cands[c].from);
+    if(at < 0) continue;
+    var q2 = q.slice(0, at) + cands[c].to + q.slice(at + cands[c].from.length);
+    if(q2 === q || out.indexOf(q2) >= 0) continue;
+    if(!/^[0-9a-z\u4e00-\u9fff ]+$/i.test(q2)) continue;   /* 别给出带标点的怪建议（大模型，） */
+    /* 真正的判据是"改完能不能搜出东西"——只按字面接近会给出
+       「多个态」「多人态」这种看着像、实际毫无意义的建议 */
+    var t2 = tok(q2), m = null, land = null;
+    for(var j=0;j<t2.length;j++){
+      var post = IX[t2[j]];
+      if(!post) { m = null; break; }
+      m = post.split(',');
+      land = land ? land.filter(function(x){ return m.indexOf(x) >= 0; }) : m;
+      if(!land.length) break;
+    }
+    /* 还要过标题索引：只靠正文交集，"多个态"这类写法也能凑出 2 篇。
+       标题里命中才说明这个词组真的被人这么写。 */
+    var tl = null;
+    for(var j3=0;j3<t2.length;j3++){
+      var tp = TI[t2[j3]];
+      if(!tp){ tl = null; break; }
+      tl = tl ? tl.filter(function(x){ return tp.split(',').indexOf(x) >= 0; }) : tp.split(',');
+      if(!tl.length) break;
+    }
+    if(land && land.length >= 2 && tl && tl.length >= 1) out.push(q2);
+  }
+  return out.slice(0, 3);
+}
+
+/* ---------- 相关搜索：从结果标题里抽共现的二字组 ---------- */
+function related(ids, terms){
+  /* 原来只数 tok() 出来的二字组：一来门槛 4 次太严，搜「AI」这种大词前 25 条标题
+     各不相同，最高频的「模型」也只出现 3 次，整块相关搜索是空的；
+     二来二字组会把词切碎（独角兽 → 独角 + 角兽）。
+     现在直接按汉字 2~4 字 n-gram 统计，命中数相同时长的优先、短的被长的吸收，
+     出来的就是词而不是碎片。 */
+  var cnt = {}, frag = {}, acnt = {}, lim = Math.min(ids.length, 25);
+  for(var k=0;k<lim;k++){
+    if(!DOC[ids[k]]) continue;
+    /* 标题尾部一般是「— 量子位」「- IT之家」这种站名，不参与统计 */
+    var tt = DOC[ids[k]][0];
+    if(tt.length > 8) tt = tt.slice(0, -6);
+    var runs = tt.replace(/[^\u4e00-\u9fff]+/g, ' ').replace(/^\s+|\s+$/g, '').split(/\s+/);
+    for(var r=0;r<runs.length;r++){
+      var run = runs[r], rl = run.length, runQ = false;
+      for(var rq=0;rq<terms.length;rq++) if(run.indexOf(terms[rq]) >= 0){ runQ = true; break; }
+      for(var L=2; L<=5 && L<=rl; L++){
+        for(var i=0;i + L <= rl;i++){
+          var w = run.substr(i, L);
+          var isq = false;
+          for(var qi=0;qi<terms.length;qi++) if(w.indexOf(terms[qi]) >= 0){ isq = true; break; }
+          if(runQ && !isq && w.length >= 2){
+            /* 和查询词在标题里「挨着」的 3~5 字残片：人形机(器人)、开源大(模型)。
+               只按整词过滤挡不住——残片本身不含查询词，会被当成新词。 */
+            var ovec = false;
+            for(var eq=0;eq<terms.length && !ovec;eq++){
+              var tl2 = terms[eq].length, at2 = run.indexOf(terms[eq]);
+              while(at2 >= 0){
+                if(i + L > at2 && i < at2 + tl2){ ovec = true; break; }
+                at2 = run.indexOf(terms[eq], at2 + 1);
+              }
+            }
+            if(ovec) frag[w] = 1;
+          }
+          if(isq) continue;
+          cnt[w] = (cnt[w]||0) + 1;
+        }
+      }
+    }
+    /* 英文/型号词也统计：搜「苹果」时前 25 条标题全是 ChatGPT/OpenAI/Siri/Mac，
+       纯汉字 n-gram 凑不够次数，整块相关搜索是空的。英文词门槛 2 次，
+       过滤 AI/APP 这类每条都有的泛词，以及包含查询词本身的词（DeepSeek-V4）。 */
+    var aws = tt.match(/[A-Za-z][A-Za-z0-9.+-]*/g) || [];
+    for(var aj0 = 0; aj0 < aws.length; aj0++){
+      var aw = aws[aj0].toLowerCase().replace(/[.+-]+$/, '');
+      if(aw.length < 2 || (aw.length < 3 && !/[0-9]/.test(aw))) continue;
+      if(/^(ai|app|pro|max|the|and|for|with|new|com|www|inc|ltd|http|https|html|api|one|how|why|what|vs|of|to|in|on|at|by|is|it|its|from|top|all|can|you|your|not|but|or|an|as|be|we|our|us|has|have|will|are|was|were|this|that|these|those|more|than|about|after|before|over|into|out|up|down|off|now|just|get|make)$/.test(aw)) continue;
+      var qhit = false;
+      for(var qi2 = 0; qi2 < terms.length; qi2++) if(terms[qi2].length >= 2 && aw.indexOf(terms[qi2]) >= 0){ qhit = true; break; }
+      if(qhit) continue;
+      acnt[aw] = (acnt[aw]||0) + 1;
+    }
+  }
+  var arr = [];
+  var thr = Math.max(2, Math.ceil(lim*0.1));
+  /* 标题里的新闻套话（"刚刚""发布""就是""一个""公司"）几乎每条都有，选出来当
+     相关搜索等于废话——搜「苹果」给出 刚刚/发布/就是，一个能点的都没有。 */
+  var STOP = ('刚刚 发布 就是 一个 公司 第一 最大 史上 曝光 进入 助力 最新 正式 宣布 今天 目前 已经 ' +
+              '如何 为何 什么 怎么 我们 这个 那个 终于 可以 没有 正在 还是 竟然 真的 不是 这些 哪些 ' +
+              '他们 自己 其中 以及 因为 所以 如果 但是 而且 或者 记者 报道 消息 表示 认为 显示 近日 ' +
+              '日前 全球 中国 科技 学家').split(' ');
+  var stopSet = {};
+  for(var si = 0; si < STOP.length; si++) stopSet[STOP[si]] = 1;
+  var EDGE = '的了是在和与及为让把被将也都就而又或从到向给等吗呢吧啊呀哦着过地得之其该此每各篇项条份位名次场款台套张只件种类些0123456789一二三四五六七八九十';
+  for(var w2 in cnt){
+    if(cnt[w2] < thr || stopSet[w2] || frag[w2] || /(.)\1/.test(w2)) continue;
+    if(EDGE.indexOf(w2.charAt(0)) >= 0 || EDGE.indexOf(w2.charAt(w2.length - 1)) >= 0) continue;
+    arr.push([w2, cnt[w2]]);
+  }
+  var athr = Math.max(2, Math.ceil(lim * 0.08));
+  for(var aw2 in acnt) if(acnt[aw2] >= athr) arr.push([aw2, acnt[aw2]]);
+  arr.sort(function(a,b){ return b[1] - a[1] || b[0].length - a[0].length; });
+  /* 先做一遍纯"长词吃短词"：源大 3 次、开源大模 3 次 → 源大 永远只作为 开源大模
+     中间两个字出现，不是词，丢掉。和它有没有被选进前 8 无关。 */
+  var arr2 = [];
+  for(var ai2=0; ai2<arr.length; ai2++){
+    var c2 = arr[ai2], eaten = false;
+    for(var aj=0; aj<arr.length; aj++){
+      if(arr[aj][0].length > c2[0].length && arr[aj][0].indexOf(c2[0]) >= 0 && arr[aj][1] >= c2[1]){ eaten = true; break; }
+    }
+    if(!eaten) arr2.push(c2);
+  }
+  arr = arr2;
+  var picked = [];
+  for(var ai=0; ai<arr.length && picked.length < 8; ai++){
+    var c = arr[ai], fold = false;
+    for(var pi=0;pi<picked.length;pi++){
+      /* 短的被长的吸收（独角兽 吃掉 独角/角兽）；反过来，一个短词出现得更多时，
+         长出来的那截多半是跨词碎片（开源 4 次、开源大 3 次 → 丢掉 开源大） */
+      var pw = picked[pi][0], pc = picked[pi][1];
+      if((pw.indexOf(c[0]) >= 0 && pc >= c[1]) || (c[0].indexOf(pw) >= 0 && pc > c[1])){ fold = true; break; }
+    }
+    if(!fold) picked.push(c);
+  }
+  return picked;
+}
+
+/* ---------- 站点浏览 ----------
+   离线库里有 40 个站点，site: 语法早就支持但没入口——谁知道能敲 site: 呢。 */
+function showSites(){
+  var cnt = {};
+  for(var i=0;i<DOC.length;i++){
+    var h = DOC[i][2];
+    if(h) cnt[h] = (cnt[h]||0) + 1;
+  }
+  var arr = Object.keys(cnt).map(function(k){ return [k, cnt[k]]; })
+                              .sort(function(a,b){ return b[1]-a[1]; });
+  /* 只有 1~3 篇的小站（某个人博客、活动落地页）混在一排按钮里很碍眼，
+     单独归成一句说明。它们的文章照样能被搜到，只是不占按钮位。 */
+  var big = arr.filter(function(x){ return x[1] >= 5; });
+  var small = arr.filter(function(x){ return x[1] < 5; });
+  var smallN = small.reduce(function(a, x){ return a + x[1]; }, 0);
+  var html = '<div class="sites">';
+  for(var j=0;j<big.length;j++)
+    html += '<button data-site="' + esc(big[j][0]) + '">' + esc(big[j][0]) + '<i>' + big[j][1] + '</i></button>';
+  html += '</div>';
+  if(small.length)
+    html += '<div class="trust">另有 ' + small.length + ' 个小站点、' + smallN + ' 篇文章也在库里：' +
+            small.map(function(x){ return esc(x[0]) + '×' + x[1]; }).join('、') + '</div>';
+  curQ = '';
+  viewMode = 'sites';
+  T.getElementById('q').value = '';
+  T.getElementById('chips').style.display = 'flex';
+  T.getElementById('rel').innerHTML = '';
+  T.getElementById('more').style.display = 'none';
+  T.getElementById('list').innerHTML = html;
+  setUrl('?view=sites');
+  T.getElementById('meta').textContent = big.length + ' 个站点 · 点一个看它的全部内容';
+  T.getElementById('hist').innerHTML = '';
+}
+
+/* ---------- 搜索历史（只存本地，不上传） ---------- */
+function histLoad(){
+  try{ return JSON.parse(localStorage.getItem('bwhist') || '[]'); }catch(e){ return []; }
+}
+function histPush(q){
+  if(!q || q === '最新' || /^site:/.test(q)) return;
+  var h = histLoad().filter(function(x){ return x !== q; });
+  h.unshift(q);
+  try{ localStorage.setItem('bwhist', JSON.stringify(h.slice(0, 6))); }catch(e){}
+  histDraw();
+}
+function histDraw(){
+  var box = T.getElementById('hist'), h = histLoad();
+  /* 读的时候也去一遍重：多个标签页同时开这个文件时，读-改-写会撞车，
+     光靠写的时候过滤挡不住 */
+  h = h.filter(function(x, i){ return h.indexOf(x) === i; }).slice(0, 4);
+  if(!h.length || curQ){ box.innerHTML = ''; return; }
+  var html = '<b>最近搜过</b>';
+  for(var i=0;i<h.length;i++) html += '<button data-q="' + esc(h[i]) + '">' + esc(h[i]) + '</button>';
+  html += '<button class="hclr" title="清空搜索历史">清空</button>';
+  box.innerHTML = html;
+}
+
+/* ASCII 词的字面匹配：前后都不能紧挨字母/数字（C 不该命中 Claude、C++ 不该被当正则） */
+function litMatch(text, ql){
+  if(!text) return false;
+  var t = text.toLowerCase(), from = 0;
+  for(;;){
+    var i = t.indexOf(ql, from);
+    if(i < 0) return false;
+    var pre = i > 0 ? t.charAt(i - 1) : '', post = t.charAt(i + ql.length) || '';
+    var okPre = !/[a-z0-9]/.test(pre);
+    var okPost = !/[a-z0-9]/.test(post);
+    if(okPre && okPost) return true;
+    from = i + 1;
+  }
+}
+
+/* 字面修饰词命中：纯 ASCII 的（C / C++ / C#）按词边界，别把 C 算进 Claude；
+   汉字词仍按子串（单个汉字「龙」不存在词边界问题） */
+function litWordHit(t, w){
+  if(/^[\x21-\x7e]+$/.test(w)) return litMatch(t, w);
+  return t.indexOf(w) >= 0;
+}
+/* 字面排除词：标题或正文里出现任意一个就当被排掉了 */
+function litNotOk(d, notLit){
+  if(!notLit.length) return true;
+  var t = ((d[0] || '') + ' ' + (d[4] || '')).toLowerCase();
+  for(var i = 0; i < notLit.length; i++) if(litWordHit(t, notLit[i])) return false;
+  return true;
+}
+/* 把 +必含 / -排除 变成 doc id 集合。原来只写在"有正文关键词"那条路里，
+   结果 `-AI` 这种只带修饰符的查询被当成空查询，首页原样全列出来了。 */
+function modSets(p){
+  var excl = {}, mustSet = null, mustLit = [], notLit = [];
+  for(var xi = 0; xi < p.not.length; xi++){
+    var xt = tok(p.not[xi]);
+    if(!xt.length){ notLit.push(p.not[xi].toLowerCase()); continue; }   /* 排除词整个分不出词 */
+    for(var xj = 0; xj < xt.length; xj++){
+      var xp = IX[xt[xj]];
+      /* 排除词里有索引查不到的字（-龙）：记下来做字面排除，否则整条 - 白写 */
+      if(!xp){ notLit.push(xt[xj].toLowerCase()); continue; }
+      var xa = xp.split(',');
+      for(var xk = 0; xk < xa.length; xk++) excl[xa[xk]] = 1;
+    }
+  }
+  for(var mi = 0; mi < p.must.length; mi++){
+    var mt = tok(p.must[mi]);
+    if(!mt.length){ mustLit.push(p.must[mi].toLowerCase()); continue; }   /* C++ 这种分不出词的 */
+    for(var mj = 0; mj < mt.length; mj++){
+      var mp = IX[mt[mj]];
+      /* 索引里没有的词（单字 +龙，或库里压根不存在的词）：不能就此把 mustSet 判成空，
+         记到 mustLit 里做字面核对，真的不存在自然一条也匹配不上 */
+      if(!mp){ mustLit.push(mt[mj].toLowerCase()); continue; }
+      var ma = mp.split(','), ms = {};
+      for(var mk = 0; mk < ma.length; mk++) ms[ma[mk]] = 1;
+      if(!mustSet) mustSet = ms;
+      else { var nm = {}; for(var key in mustSet) if(ms[key]) nm[key] = 1; mustSet = nm; }
+    }
+  }
+  return {excl: excl, mustSet: mustSet, mustLit: mustLit, notLit: notLit};
+}
+/* 字面必含词：标题或正文里都要出现（不区分大小写） */
+function litMustOk(d, mustLit, lc){
+  if(!mustLit.length) return true;
+  var t = lc ? ((d[0] || '') + ' ' + (d[4] || '')).toLowerCase() : ((d[0] || '') + ' ' + (d[4] || ''));
+  for(var i = 0; i < mustLit.length; i++) if(!litWordHit(t, mustLit[i])) return false;
+  return true;
+}
+
+/* 地址栏同步：file:// 下部分浏览器会拒绝 replaceState，失败了也不影响搜索 */
+function setUrl(u){ try{ history.replaceState(null, '', u); }catch(e){} }
+/* 手机中文输入法很容易打出全角字母/数字和全角空格（ＡＩ、ＧＰＴ-５、大模型　开源）。
+   分词正则只认半角 ASCII，全角串要么零结果、要么只认出半截。统一转成半角再查。 */
+function normQ(s){
+  /* 中文逗号/顿号/分号当分隔符：「ＡＩ，大模型」应该等同「AI 大模型」两个词都要有，
+     留着逗号会把整串当成一个词，按词位图只剩一个 bit，退化成任意词命中。
+     必须在全角转半角之前换：全角逗号 U+FF0C 正好在 U+FF01~FF5E 区间，转完就成半角逗号了。 */
+  return (s||'').replace(/[，、；]/g, ' ').replace(/[\uFF01-\uFF5E]/g, function(c){
+    return String.fromCharCode(c.charCodeAt(0) - 0xFEE0);
+  }).replace(/[\u3000\u00a0]/g, ' ');
+}
+function search(q){
+  q = normQ(q||'').trim();
+  curQ = q;
+  viewMode = '';
+  T.getElementById('chips').style.display = q ? 'none' : 'flex';
+  var p = parseQ(q);
+
+  if(!p.text){
+    /* 纯标点/符号不是有效查询；没有站点、必含、排除条件时，不能把全库当结果列出来。 */
+    if(q && !p.site && !p.must.length && !p.not.length){
+      T.getElementById('meta').textContent = '';
+      T.getElementById('more').style.display = 'none';
+      T.getElementById('rel').innerHTML = '';
+      T.getElementById('list').innerHTML = '<div class="empty">没有找到有效关键词<br><span style="font-size:13px">换一个中文词、英文词或数字试试</span></div>';
+      histDraw();
+      return;
+    }
+    /* 只有 site: 或者空查询 → 按时间列。时间范围下拉在这条路上原来不起作用：
+       首页选了「7 天」还是 4,781 篇、两个月前的文章照样列 —— 这里也得过一遍。 */
+    var ids = [];
+    var cut0 = rangeDays > 0 ? genMinusDays(rangeDays) : '';
+    var mf = modSets(p);
+    for(var i=0;i<DOC.length;i++){
+      /* flag=1 的文章只是正文相关，标题看不出 AI，别放首页 */
+      /* 首页才按 flag 滤掉"仅正文相关"的；带 +必含 / -排除 的查询都是有目标的过滤，别漏 */
+      if(!p.site && !p.must.length && !p.not.length && DOC[i][5] === 1) continue;
+      if(p.site && !siteMatch(DOC[i][2], p.site)) continue;
+      if(cut0 && (DOC[i][3] || '') < cut0) continue;
+      if(mf.excl[i]) continue;
+      if(mf.mustSet && !mf.mustSet[i]) continue;
+      if(!litMustOk(DOC[i], mf.mustLit, true)) continue;
+      if(!litNotOk(DOC[i], mf.notLit)) continue;
+      ids.push(i);
+    }
+    ids.sort(function(a,b){ return (DOC[b][3]||'').localeCompare(DOC[a][3]||''); });
+    /* 以前首页写死只给 30 篇，翻不动。现在交给 render 分页：
+       首屏 50 条 + "加载更多"，6 千多篇能一路翻到头，当新闻时间线用。 */
+    render(ids, [], p.site ? 'site:' + p.site : ((p.must.length || p.not.length) ? q : '最新'));
+    /* 这条分支提前 return，以前没走到函数末尾的 replaceState：
+       搜完再清空（点 logo 回首页）地址栏还挂着旧的 ?q=，刷新又跳回旧结果 */
+    setUrl(q ? '?q=' + encodeURIComponent(q) : location.pathname);
+    histDraw();
+    return;
+  }
+
+  var terms = tok(p.text);
+  /* 排除词（-Sora）和必含词（+开源）：命令行版早就有，离线版之前只有 site: */
+  var mfs = modSets(p), excl = mfs.excl, mustSet = mfs.mustSet, mustLit = mfs.mustLit, notLit = mfs.notLit;
+  if(!terms.length){
+    /* tok() 要求英文至少两个字母、只认汉字二字组，所以 C++ / C# / R / C 这类
+       整词是"零个词条"，直接落到下面的"至少输入两个字"。索引里本来就没单字母，
+       但离线库全文就在手边，退回字面子串扫一遍——按词边界认，别把 C 认进 Claude。
+       5344 篇的标题+正文扫一遍是毫秒级。 */
+    if(/[a-z]/i.test(p.text) && /^[\x21-\x7e]+$/.test(p.text)){
+      var ql = p.text.toLowerCase(), lit = [];
+      var cutA = rangeDays > 0 ? genMinusDays(rangeDays) : '';
+      for(var li = 0; li < DOC.length; li++){
+        if(!litMatch(DOC[li][0], ql) && !litMatch(DOC[li][4], ql)) continue;
+        if(excl[li]) continue;
+        if(mustSet && !mustSet[li]) continue;
+        if(!litMustOk(DOC[li], mustLit, true)) continue;
+        if(!litNotOk(DOC[li], notLit)) continue;
+        if(p.site && !siteMatch(DOC[li][2], p.site)) continue;
+        if(cutA && (DOC[li][3] || '') < cutA) continue;
+        lit.push(li);
+      }
+      if(lit.length){
+        render(lit, [], p.text);
+        histDraw();
+        return;
+      }
+      T.getElementById('meta').textContent = '';
+      T.getElementById('more').style.display = 'none';
+      T.getElementById('rel').innerHTML = '';
+      T.getElementById('list').innerHTML = '<div class="empty">没有找到「' + esc(p.text) + '」的离线内容</div>';
+      histDraw();
+      return;
+    }
+    /* 单字/单字母：清掉上一次的 meta、加载更多和相关搜索，别留着上一条结果的痕迹 */
+    T.getElementById('meta').textContent = '';
+    T.getElementById('more').style.display = 'none';
+    T.getElementById('rel').innerHTML = '';
+    T.getElementById('list').innerHTML = '<div class="empty">至少输入两个字</div>';
+    histDraw();
+    return;
+  }
+  /* 单个汉字：索引里只存了二字组，IX[单字] 永远查不到——搜「龙」「车」直接 0 条。
+     跟单字母一样退回全文扫描（标题或正文含这个字就算），几千篇扫一遍毫秒级。 */
+  if(terms.length === 1 && terms[0].length === 1){
+    var c1 = terms[0], h1 = [];
+    var cut1 = rangeDays > 0 ? genMinusDays(rangeDays) : '';
+    for(var hi = 0; hi < DOC.length; hi++){
+      if((DOC[hi][0] || '').indexOf(c1) < 0 && (DOC[hi][4] || '').indexOf(c1) < 0) continue;
+      if(excl[hi]) continue;
+      if(mustSet && !mustSet[hi]) continue;
+      if(!litMustOk(DOC[hi], mustLit, true)) continue;
+      if(!litNotOk(DOC[hi], notLit)) continue;
+      if(p.site && !siteMatch(DOC[hi][2], p.site)) continue;
+      if(cut1 && (DOC[hi][3] || '') < cut1) continue;
+      h1.push(hi);
+    }
+    if(h1.length){
+      render(h1, terms, p.text);
+      setUrl('?q=' + encodeURIComponent(q));
+      histDraw();
+      return;
+    }
+  }
+  var cnt = {};
+  for(var t=0;t<terms.length;t++){
+    var posting = IX[terms[t]];
+    if(!posting) continue;
+    var arr = posting.split(',');
+    for(var j=0;j<arr.length;j++){
+      var id = +arr[j];
+      cnt[id] = (cnt[id]||0) + 1;
+    }
+  }
+  /* 按「空格分开的词」计数，而不是按二字组计数。
+     原来的 need=ceil(词条数*0.7)：`具身智能 融资` 4 个词条只要求命中 3 个，
+     结果是只含「具身智能」、压根没提「融资」的文章也算命中（330 条里 276 条如此）；
+     `人工智能 芯片` 876 条里 209 条根本没提芯片。中文一个词拆成 2~4 个二字组，
+     按词条比例放宽等于把整词悄悄丢了。
+     现在每个词一组：≤3 个词要求全部命中，≥4 个词才允许丢一个。 */
+  var quoted = /^["“].*["”]$/.test(p.text.trim());
+  var ph = p.text.trim().replace(/^["“]+|["”]+$/g, '').trim();
+  var wordMask = {}, nWords = 0;
+  if(!quoted){
+    var ws = p.text.split(/\s+/).filter(function(x){ return x.length > 0; });
+    for(var wi = 0; wi < ws.length && nWords < 30; wi++){
+      var wt = tok(ws[wi]);
+      if(!wt.length) continue;
+      var bit = (1 << nWords);
+      nWords++;
+      for(var wj = 0; wj < wt.length; wj++){
+        var wp = IX[wt[wj]];
+        if(!wp) continue;   /* 这个词条不存在 → 该词不可能被满足（缺 bit，自然凑不够） */
+        var wa = wp.split(',');
+        for(var wk = 0; wk < wa.length; wk++){
+          var wid = wa[wk];
+          wordMask[wid] = (wordMask[wid] || 0) | bit;
+        }
+      }
+    }
+  }
+  var need = quoted ? terms.length : nWords;
+  var ids = [];
+  var loose = 0;
+  var cand = quoted ? cnt : wordMask;
+  for(var id2 in cand){
+    if(!DOC[id2]) continue;
+    if(!quoted){
+      var mm = wordMask[id2], pc = 0;
+      while(mm){ pc += mm & 1; mm = mm >>> 1; }
+      if(pc < (need >= 4 ? Math.ceil(need*0.7) : need)) continue;
+      if(pc < need) loose = 1;
+    } else {
+      if(cnt[id2] < need) continue;
+    }
+    if(excl[id2]) continue;
+    if(mustSet && !mustSet[id2]) continue;
+    if(!litMustOk(DOC[id2], mustLit, true)) continue;
+    if(!litNotOk(DOC[id2], notLit)) continue;
+    if(p.site && !siteMatch(DOC[id2][2], p.site)) continue;
+    ids.push(+id2);
+  }
+  /* 整串校验分两种：
+     ① 用户加了引号（"AI Agent" / “大模型”）→ 必须原样整串出现，词之间容忍任意空白；
+     ② 没加引号：每个纯中文 ≥3 字的词各自做连续校验（`具身智能 融资` 里的「具身智能」）。 */
+  if(quoted && ph){
+    var prx = null;
+    try {
+      var pts = ph.toLowerCase().split(/\s+/).map(function(x){ return x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+      prx = new RegExp(pts.join('\\s+'), 'i');
+    } catch(e){ prx = null; }
+    if(prx) ids = ids.filter(function(x){ return prx.test(DOC[x][0] || '') || prx.test(DOC[x][4] || ''); });
+  } else if(!quoted){
+    /* 词两头粘着标点也要先剥掉再判：「大模型，」「《大模型》」「\"大模型」（只打了半边引号）
+       原来正则匹配的是带标点的原串，不认，整串校验就被跳过——结果「大模型，」
+       返回 3649 条（大模 或 模型 任中一个就算），比正常搜多一倍。 */
+    var phWords = p.text.split(/\s+/).map(function(w){
+      return w.replace(/^[^0-9A-Za-z\u4e00-\u9fff]+|[^0-9A-Za-z\u4e00-\u9fff]+$/g, '');
+    }).filter(function(w){ return /^[\u4e00-\u9fff]{3,}$/.test(w); });
+    if(phWords.length) ids = ids.filter(function(x){
+      var d = DOC[x];
+      for(var pk = 0; pk < phWords.length; pk++)
+        if((d[0] || '').indexOf(phWords[pk]) < 0 && (d[4] || '').indexOf(phWords[pk]) < 0) return false;
+      return true;
+    });
+    /* 整串校验后，重新按保留下来的结果判断是否缺词，避免被过滤掉的宽松文档留下误提示。 */
+    loose = 0;
+    for(var lx = 0; lx < ids.length; lx++){
+      var lmm = wordMask[ids[lx]] || 0, lpc = 0;
+      while(lmm){ lpc += lmm & 1; lmm = lmm >>> 1; }
+      if(lpc < need){ loose = 1; break; }
+    }
+  }
+  /* 加了引号的短语查不到就老老实实说没有，不能退回"任意词"——
+     引号写的就是"必须原样出现"，退了就等于把引号当摆设。 */
+  if(!ids.length && !quoted){
+    /* 全词都命中太少时退回"命中任意一个"。这一步原来悄悄做，
+       结果数量看着不少，但用户不知道这些文章只含一部分词。
+       标出来，让人心里有数。 */
+    loose = 1;
+    /* 宽松也有底线：3 个词以上至少得命中 n-1 个（丢一个词还能凑合，
+       全丢就没意义了）。原来只要沾上一个词就全拉进来，搜「量子计算 纠错 容错」
+       退化成 4138 条，满屏只是提了量子计算的文章。 */
+    var lneed = need >= 3 ? need - 1 : 1;
+    for(var id3 in cand){
+      if(!DOC[id3]) continue;
+      if(excl[id3]) continue;
+      if(!quoted){
+        var lm = wordMask[id3], lpc = 0;
+        while(lm){ lpc += lm & 1; lm = lm >>> 1; }
+        if(lpc < lneed) continue;
+      }
+      /* 宽松模式里 +词 仍然必须命中，不然 + 就白写了 */
+      if(mustSet && !mustSet[id3]) continue;
+      if(!litMustOk(DOC[id3], mustLit, true)) continue;
+      if(!litNotOk(DOC[id3], notLit)) continue;
+      if(p.site && !siteMatch(DOC[id3][2], p.site)) continue;
+      /* 宽松退回已经是“只命中部分词”，不再把未知/缺失的整词当连续短语硬卡，
+         否则缺一个词时会把仅含已知词的文档全部排除，看起来像零结果。 */
+      ids.push(+id3);
+    }
+  }
+  /* 短语加分：分词把 "GPT-5" 切成 ["gpt"]（数字 "5" 单独不成词，被丢了），
+     "AI Agent" 切成 ["ai","agent"] 两个词。只按词算分的话，搜 "GPT-5"
+     会把 GPT-4 的文章也拉到前面来。原样短语在标题里出现就重奖。 */
+  var phrase = p.text.toLowerCase().replace(/[“”"']/g, '').replace(/\s+/g, ' ').trim();
+  var usePhrase = phrase.length >= 3 && (terms.length >= 2 || phrase.indexOf('-') > 0);
+  function score(id){
+    if(!DOC[id]) return 0;
+    var c = cnt[id]||0;
+    var s = c*10;
+    var title = DOC[id][0].toLowerCase();
+    if(usePhrase){
+      if(title.indexOf(phrase) >= 0) s += 40;
+      else if((DOC[id][4] || '').toLowerCase().indexOf(phrase) >= 0) s += 15;
+    }
+    /* 标题里写着这个词，比正文里顺带提一句强得多。原来只给 6 分，
+       比正文每命中一个词（10 分）还低——搜"具身智能"时，标题就叫
+       「具身智能…」的文章排不过正文里提了三次的。改成 25。 */
+    for(var t2=0;t2<terms.length;t2++) if(title.indexOf(terms[t2])>=0) s += 25;
+    /* 时间权重以数据生成日 GEN 为基准，不写死年份；一年约 12 分，
+       再加"当年内容"的 6 分，让新东西能顶上来。 */
+    var genDate = (GEN || '2026-12-18').replace(/-/g, '');
+    var d = DOC[id][3];
+    if(d){
+      var dv = parseInt(d.replace(/-/g,''),10);
+      s += (parseInt(genDate,10) - dv) / 3e4;
+      if(d.indexOf(genDate.slice(0,4)) === 0) s += 6;
+    }
+    return s;
+  }
+  /* 时间范围：离线库里有 2023 年的旧文，搜"大模型"时压在 2026 年的新文旁边
+     看着别扭。天数按数据生成日 GEN 往前推。 */
+  if(rangeDays > 0){
+    var cut = genMinusDays(rangeDays);
+    ids = ids.filter(function(x){ return (DOC[x][3]||'') >= cut; });
+  }
+  sortIds(ids, score);
+  /* 零结果 或 退回宽松模式（有词没命中标题）：都值得给一句"你是不是要找" */
+  var fixes = (loose || !ids.length) ? fixQuery(p.text, terms, true) : [];
+  render(ids, terms, q, fixes, loose);
+  histPush(q);
+  /* 把查询写进地址栏，方便"发给同学一个打开就是结果的链接" */
+  setUrl(q ? '?q=' + encodeURIComponent(q) : location.pathname);
+}
+
+/* 事件都挂在容器上：每次搜索都会重建 DOM，挂在元素上第二次就失效了 */
+T.getElementById('list').addEventListener('click', function(e){
+  var fb = e.target.closest('button.fav');
+  if(fb){
+    var on = favToggle(fb.dataset.url);
+    fb.textContent = on ? '★ 已收藏' : '☆ 收藏';
+    /* 在收藏夹里点掉星，这条就该消失；不重画的话还挂在那儿像没反应 */
+    if(viewMode === 'fav'){ showFavs(); }
+    return;
+  }
+  var b = e.target.closest('button.toggle');
+  if(b){
+    /* 不能再用 nextElementSibling：3.40 在 toggle 和 .body 中间插了「☆ 收藏」按钮，
+       "全文"面板的兄弟变成了收藏按钮，点「看全文」是给收藏按钮加 open，正文纹丝不动。
+       直接在 .item 里找 .body。 */
+    var bd = b.parentNode.querySelector('.body');
+    if(!bd) return;
+    bd.classList.toggle('open');
+    b.textContent = bd.classList.contains('open') ? '收起' : '看全文';
+    return;
+  }
+  var a = e.target.closest('a.site');
+  if(a){
+    e.preventDefault();
+    var s2 = 'site:' + a.dataset.site;
+    T.getElementById('q').value = s2;
+    search(s2);
+  }
+});
+T.getElementById('more').addEventListener('click', function(){
+  var it = T.getElementById('items') || T.getElementById('list');
+  var from = shown, to = Math.min(lastIds.length, shown + PAGE);
+  it.insertAdjacentHTML('beforeend', itemsHtml(lastIds, lastTerms, from, to));
+  shown = to;
+  this.style.display = lastIds.length > shown ? 'block' : 'none';
+  this.textContent = '加载更多（还有 ' + (lastIds.length - shown) + ' 条）';
+});
+/* 收藏列表：把存在本机的 url 跟 DOC 对一遍（7 千条线性扫，几毫秒） */
+T.getElementById('favbtn').addEventListener('click', function(){
+  var ids = [];
+  for(var i = 0; i < DOC.length; i++) if(favHas(DOC[i][1])) ids.push(i);
+  if(!ids.length){
+    T.getElementById('meta').textContent = '';
+    T.getElementById('more').style.display = 'none';
+    T.getElementById('list').innerHTML = '<div class="empty">还没有收藏<br><span style="font-size:13px">看到有用的文章，点一下「☆ 收藏」，断网也能翻回来</span></div>';
+    return;
+  }
+  showFavs();
+});
+function showFavs(){
+  var ids = [];
+  for(var i = 0; i < DOC.length; i++) if(favHas(DOC[i][1])) ids.push(i);
+  viewMode = 'fav';
+  curQ = '';
+  T.getElementById('q').value = '';
+  T.getElementById('chips').style.display = 'none';
+  T.getElementById('hist').innerHTML = '';
+  if(!ids.length){
+    T.getElementById('meta').textContent = '';
+    T.getElementById('more').style.display = 'none';
+    T.getElementById('rel').innerHTML = '';
+    T.getElementById('list').innerHTML = '<div class="empty">还没有收藏<br><span style="font-size:13px">看到有用的文章，点一下「☆ 收藏」，断网也能翻回来</span></div>';
+    return;
+  }
+  /* 收藏夹里也可以按时间排 */
+  if(sortMode === 'time') ids.sort(function(a,b){ return (DOC[b][3]||'').localeCompare(DOC[a][3]||'') || (a - b); });
+  render(ids, [], '收藏', []);
+  /* 地址栏也记一下当前是收藏页：以前只有 ?q= 会写进地址栏，收藏和站点视图
+     刷新一下就回到首页了；现在还能直接分享 ?view=fav / ?view=sites */
+  setUrl('?view=fav');
+  /* render 拼出来的 meta 是"约 N 条 · 收藏"，读着别扭，换成"收藏 · N 篇" */
+  T.getElementById('meta').textContent = '收藏 · ' + ids.length + ' 篇';
+  /* 收藏只存在这台浏览器的 localStorage 里，清缓存/换设备就没了。
+     给个导出成 .md 的口子，至少能存下来一份自己看。 */
+  var lv = T.getElementById('list');
+  if(lv.firstChild){
+    var bar = document.createElement('div');
+    bar.className = 'favexp';
+    var eb = document.createElement('button');
+    eb.textContent = '⤓ 导出收藏（Markdown）';
+    eb.addEventListener('click', favExport);
+    bar.appendChild(eb);
+    lv.insertBefore(bar, lv.firstChild);
+  }
+}
+/* 按收藏顺序拼出一份 Markdown；不在库里的 URL（旧库残留）跳过 */
+function favMd(){
+  var by = {};
+  for(var i = 0; i < DOC.length; i++) by[DOC[i][1]] = DOC[i];
+  /* 先数一遍真正在库里的：旧收藏可能指向早已不在库里的 URL，标题写 FAV.length
+     会和实际小节数对不上 */
+  var list = [];
+  for(var j0 = 0; j0 < FAV.length; j0++) if(by[FAV[j0]]) list.push(by[FAV[j0]]);
+  var out = '# BearWeb 离线收藏（' + list.length + ' 篇）\n\n';
+  var n = 0;
+  for(var j = 0; j < list.length; j++){
+    var d = list[j];
+    n++;
+    out += '## ' + (n) + '. ' + d[0] + '\n\n';
+    out += '- 来源：' + d[2] + (d[3] ? ' · ' + d[3] : '') + '\n';
+    out += '- 原链接：' + d[1] + '\n\n';
+    out += (d[4] || '') + '\n\n---\n\n';
+  }
+  return out;
+}
+function favExport(){
+  try {
+    var md = favMd();
+    var blob = new Blob([md], {type: 'text/markdown;charset=utf-8'});
+    var a = document.createElement('a');
+    var d = new Date();
+    a.href = URL.createObjectURL(blob);
+    a.download = 'BearWeb-收藏-' + d.getFullYear() + ('0'+(d.getMonth()+1)).slice(-2) + ('0'+d.getDate()).slice(-2) + '.md';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 5000);
+  } catch(e) {}
+}
+['rel','hist'].forEach(function(id){
+  T.getElementById(id).addEventListener('click', function(e){
+    if(id === 'hist' && e.target.closest('.hclr')){
+      try{ localStorage.removeItem('bwhist'); }catch(err){}
+      histDraw();
+      return;
+    }
+    var b = e.target.closest('button[data-q]');
+    if(!b) return;
+    T.getElementById('q').value = b.dataset.q;
+    search(b.dataset.q);
+  });
+});
+T.getElementById('list').addEventListener('click', function(e){
+  var sb = e.target.closest('button[data-site]');
+  if(sb){
+    e.preventDefault();
+    var q2 = 'site:' + sb.dataset.site;
+    T.getElementById('q').value = q2;
+    search(q2);
+    return;
+  }
+  var b = e.target.closest('button.sug');
+  if(!b) return;
+  e.preventDefault();
+  T.getElementById('q').value = b.dataset.q;
+  search(b.dataset.q);
+});
+T.getElementById('sitebtn').addEventListener('click', function(){ showSites(); });
+/* 进了"站点"或某个 site: 之后，想回首页原来只能清空输入框再点搜索——把 logo 做成回家按钮 */
+T.getElementById('brand').addEventListener('click', function(){
+  T.getElementById('q').value = '';
+  search('');
+  window.scrollTo(0, 0);
+});
+/* 电脑上按 / 直接跳到搜索框（手机上不会触发） */
+document.addEventListener('keydown', function(e){
+  if(e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+  var t = e.target || {};
+  if(t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable) return;
+  e.preventDefault();
+  var q = T.getElementById('q'); q.focus(); q.select();
+});
+T.getElementById('range').addEventListener('change', function(){
+  rangeDays = +this.value || 0;
+  if(viewMode === 'fav'){ showFavs(); return; }
+  if(viewMode === 'sites'){ showSites(); return; }   /* 重画列表，别跳回首页 */
+  search(curQ);
+});
+T.getElementById('sorts').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-s]');
+  if(!b) return;
+  sortMode = b.dataset.s;
+  var bs = this.querySelectorAll('button');
+  for(var i=0;i<bs.length;i++) bs[i].classList.toggle('on', bs[i] === b);
+  if(viewMode === 'fav'){ showFavs(); return; }
+  if(viewMode === 'sites') return;   /* 站点列表没得排，别把页面冲掉 */
+  search(curQ);
+});
+function go(e){ e.preventDefault(); search(T.getElementById('q').value); return false; }
+/* 在线检索：离线索引不够时，把当前词交给系统浏览器打开公开搜索结果；不在应用内联网抓取。 */
+function onlineSearch(engine){
+  var inp = T.getElementById('q');
+  var q = (inp.value || curQ || '').trim();
+  if(!q){ inp.placeholder = '先输入关键词再搜全网'; inp.focus(); return; }
+  inp.placeholder = '搜点什么…';
+  var url = engine === 'bing'
+    ? 'https://www.bing.com/search?q=' + encodeURIComponent(q)
+    : 'https://www.baidu.com/s?wd=' + encodeURIComponent(q);
+  location.href = url;
+}
+/* 翻了五十条想换词，得一路滑回顶上——给个浮球 */
+(function(){
+  var b = T.getElementById('top');
+  b.addEventListener('click', function(){
+    try { window.scrollTo({top:0, behavior:'smooth'}); }
+    catch(e) { window.scrollTo(0,0); }
+  });
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 700) b.classList.add('on'); else b.classList.remove('on');
+  }, {passive:true});
+})();
+function boot(){
+T.getElementById('foot').innerHTML =
+  '离线版 · 共 ' + DOC.length + ' 篇 · 索引 ' + Object.keys(IX).length + ' 个词条<br>' +
+  '数据生成于 ' + GEN + ' · 离线检索在本机完成；“搜全网”跳转系统浏览器<br>' +
+  '语法：<b>-词</b> 排除 · <b>+词</b> 必须含 · <b>site:域名</b> 只搜该站';
+/* 示例词：挑索引里文档数最多的几个词 */
+(function(){
+  /* 示例词从"标题索引"里挑：正文索引里排前头的是每篇都有的导航词
+     （视频/投稿/直播…），标题词才代表这个库到底在讲什么 */
+  /* 统计法挑出来的永远是站点后缀（之家/智能/发布），改成认一批 AI 主题词，
+     库里有多少篇命中就按命中数排——反正这个库就是 AI 库，主题词不会跑偏 */
+  var CAND = ['多模态','智能体','大模型','推理','开源','芯片','训练','机器人','算力',
+              '对齐','微调','扩散','语音','视觉','评测','英伟达','生成','算法','部署',
+              '蒸馏','幻觉','检索','显卡','边缘','自动驾驶','国产','数据集','上下文'];
+  var arr = [];
+  for(var i=0;i<CAND.length;i++){
+    var v = IX[CAND[i]];
+    if(!v) continue;
+    var n = v.split(',').length;
+    if(n >= 5) arr.push([CAND[i], n]);
+  }
+  arr.sort(function(a,b){ return b[1]-a[1]; });
+  var box = T.getElementById('chips'), html='';
+  for(var i=0;i<6 && i<arr.length;i++) html += '<button data-q="' + esc(arr[i][0]) + '">' + arr[i][0] + '</button>';
+  box.innerHTML = html;
+  box.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-q]');
+    if(!b) return;
+    T.getElementById('q').value = b.dataset.q;
+    search(b.dataset.q);
+  });
+})();
+/* 支持 ?q= 直接带查询，方便分享一个"打开就是搜索结果"的离线文件 */
+(function(){
+  var p = '', view = '';
+  try {
+    var sp = new URLSearchParams(location.search);
+    p = sp.get('q') || '';
+    view = sp.get('view') || '';
+  } catch(e){}
+  if(view === 'sites'){ showSites(); return; }
+  if(view === 'fav'){ showFavs(); return; }
+  if(p){ T.getElementById('q').value = p; search(p); } else search('');
+})();
+}
+
+/* 数据是 zlib(deflate) + base64：13MB 的 JSON 压到三分之一，浏览器光解析就能省两秒。
+   DecompressionStream 在 Chrome 80+ / Safari 16.4+ 都有，老浏览器给句人话。 */
+(function(){
+  function fail(msg){
+    var el = T.getElementById('list');
+    if(el) el.innerHTML = '<div class="empty">数据解压失败：' + esc(msg) + '</div>';
+  }
+  if(typeof DecompressionStream !== 'function'){ fail('这个浏览器不支持 DecompressionStream'); return; }
+  var raw;
+  try { raw = atob(BLOB); } catch(e){ fail('base64 坏了（' + e.message + '）'); return; }
+  var u = new Uint8Array(raw.length);
+  for(var i = 0; i < raw.length; i++) u[i] = raw.charCodeAt(i);
+  /* 别用 new Response(stream)：file:// 下会抛 "Failed to fetch"；
+     也别用 Blob([u]).stream()：大块压缩体在部分 WebView/无头浏览器里会停住。
+     直接用 ReadableStream 把字节喂给解压流，再用 reader 一段段读。 */
+  var source = new ReadableStream({ start: function(c){ c.enqueue(u); c.close(); } });
+  var rd = source.pipeThrough(new DecompressionStream('deflate')).getReader();
+  var parts = [], total = 0;
+  function pump(){
+    return rd.read().then(function(r){
+      if(r.done){
+        var out = new Uint8Array(total), off = 0;
+        for(var i = 0; i < parts.length; i++){ out.set(parts[i], off); off += parts[i].length; }
+        return new TextDecoder().decode(out);
+      }
+      parts.push(r.value); total += r.value.length;
+      return pump();
+    });
+  }
+  pump().then(function(txt){
+    var o = JSON.parse(txt);
+    DOC = o.d; IX = o.x; TI = o.t; GEN = o.g;
+    boot();
+  }).catch(function(e){ fail(e && e.message || '解压出错'); });
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('themebtn'); if(!btn) return;
+  function cur(){return document.documentElement.dataset.theme||'light';}
+  function paint(){btn.textContent=cur()==='dark'?'☀️':'🌙';}
+  btn.addEventListener('click',function(){
+    var t=cur()==='dark'?'light':'dark';
+    document.documentElement.dataset.theme=t;
+    try{localStorage.setItem('bw_theme',t);}catch(e){}
+    paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

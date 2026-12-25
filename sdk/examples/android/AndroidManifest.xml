@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  BearWeb SDK 最小接入示例的应用清单（独立 demo 工程用）。
+  包名与 MainActivity.java 的 package 保持一致；
+  AAR 库本身已在 aar-stage/AndroidManifest.xml 声明 minSdk 24 / targetSdk 34。
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.bearweb.live.demo"
+    android:versionCode="301"
+    android:versionName="301">
+
+    <!-- BearLive.search 内部联网拉 RSS，必须声明 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
+
+    <application
+        android:label="BearWeb SDK Demo"
+        android:allowBackup="true">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

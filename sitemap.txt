@@ -1,0 +1,17 @@
+# BearWeb 增量更新的 sitemap 清单（bearweb discover 自动生成，可手工增删）
+https://www.qbitai.com/wp-sitemap.xml
+https://www.ifanr.com/sitemap.xml
+https://www.leiphone.com/sitemap.xml
+https://hyper.ai/sitemap.xml
+http://www.tmtpost.com/sitemap.xml
+https://www.jiqizhixin.com/shared/sitemap.xml.gz
+https://huggingface.co/sitemap.xml
+https://openai.com/sitemap.xml
+https://community.openai.com/sitemap.xml
+https://www.technologyreview.com/sitemap.xml
+https://discuss.huggingface.co/sitemap.xml
+https://deploymentsafety.openai.com/sitemap.xml
+https://techcrunch.com/sitemap.xml
+https://the-decoder.com/sitemap_index.xml
+https://tvm.hyper.ai/sitemap.xml
+https://vllm.hyper.ai/sitemap.xml

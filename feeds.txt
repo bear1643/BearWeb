@@ -1,0 +1,25 @@
+# BearWeb 的 RSS 源清单：bearweb sync --feeds feeds.txt
+# 一行一个 feed，# 开头是注释。sitemap 走 update，feed 走 sync。
+https://www.qbitai.com/feed
+https://www.infoq.cn/feed
+https://www.36kr.com/feed
+https://www.ifanr.com/feed
+https://www.ithome.com/rss/
+https://www.leiphone.com/feed
+https://www.tmtpost.com/rss
+https://www.solidot.org/index.rss
+https://www.geekpark.net/rss
+https://sspai.com/feed
+https://www.oschina.net/news/rss
+https://juejin.cn/rss
+https://openai.com/news/rss.xml
+https://huggingface.co/blog/feed.xml
+https://techcrunch.com/category/artificial-intelligence/feed/
+https://www.technologyreview.com/feed/
+https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss
+https://aws.amazon.com/blogs/machine-learning/feed/
+https://blogs.nvidia.com/feed/
+https://news.mit.edu/rss/topic/artificial-intelligence2
+https://bair.berkeley.edu/blog/feed.xml
+https://www.kdnuggets.com/feed
+https://stackoverflow.blog/feed/

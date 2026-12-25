@@ -1,0 +1,14 @@
+/* C 侧只导出 4 个公开函数；Android 版另按 Java_ 前缀导出 3 个 JNI 桥接符号。
+ * 不这么做的话 libbearlive.so 会把 util.c 里的 buf_*、url_* 等内部符号一起导出，
+ * 调用方自己再链接一份同名函数就撞符号（典型症状：链接时报 multiple definition，
+ * 或者运行时被 ld.so 抢先绑到自己的实现上）。 */
+{
+  global:
+    bear_live_search;
+    bear_live_free;
+    bear_live_version;
+    bear_live_set_feeds;
+    Java_com_bearweb_live_BearLive_*;
+  local:
+    *;
+};

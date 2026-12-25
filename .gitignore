@@ -1,0 +1,36 @@
+# 编译产物
+/bearweb
+/libbearlive.so
+/example
+*.o
+*.a
+*.so
+*.so.*
+*.class
+
+# 索引库与爬取语料（按需自行导入/生成，不随源码分发）
+*.db
+*.dat
+*.bak
+/data/
+/out/
+
+# 日志
+*.log
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# Android / SDK 构建中间产物
+/classes/
+/aar-stage/
+/*.aar
+/prefix-*/
+/openssl-*/
+
+# 签名旁车
+*.idsig
+
+# 编辑器 / 系统
+.DS_Store
