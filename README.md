@@ -13,8 +13,51 @@
   主机版动态链接系统 OpenSSL（Apache-2.0），第三方归属见 `THIRD_PARTY-LICENSES.md`。
 - **本仓库仅含源码、脚本、文档与示例**；预编译二进制（`.so` / `.aar` / ELF）和爬取语料
   不随源码分发，按 `build.sh` 自行构建。
-- **依赖**：gcc、libssl-dev、zlib 开发头文件（Debian/Ubuntu：`sudo apt install build-essential libssl-dev zlib1g-dev`）。
-- **构建**：`./build.sh` 生成 `bearweb` 与 `libbearlive.so`；SDK 构建脚本见 `sdk/build_so.sh`。
+- **依赖**：gcc、libssl-dev、zlib 开发头文件、python3（用于由 HTML 模板生成内嵌头文件）。
+  Debian/Ubuntu：`sudo apt install build-essential libssl-dev zlib1g-dev python3`。
+- **构建**：`./build.sh` 生成 `bearweb` 与 `libbearlive.so`；SDK 交叉编译脚本见 `sdk/build_so.sh`。
+
+## 快速开始
+
+```sh
+# 1. 构建（产物输出到仓库根目录）
+./build.sh
+
+# 2. 用内置种子站抓一批网页建库（库目录可自定，示例 ~/.bearweb）
+./bearweb crawl --db ~/.bearweb --max 1200 --depth 2
+
+# 3. 起本地检索服务，浏览器打开 http://127.0.0.1:8080
+./bearweb serve --db ~/.bearweb --port 8080
+```
+
+### 命令速查
+
+| 命令 | 作用 |
+|---|---|
+| `crawl` | 抓取网页并建/更新索引；不给 URL 时用内置种子站 |
+| `search` | 命令行检索；`-t` 按时间排序，不给查询词=最新收录 |
+| `serve` | 启动内置 HTTP 检索服务与网页界面 |
+| `shell` | 交互式检索（索引只载入一次） |
+| `stats` | 查看索引库统计 |
+| `live` | 实时检索：不碰本地索引，直接拉各站 RSS 当场匹配 |
+| `update` | 按 sitemap 的 lastmod 只抓比库里更新的文章 |
+| `discover` | 从各站 robots.txt 自动找 sitemap 写进清单 |
+| `sitemap` | 解析 sitemap，按 lastmod 挑最近 URL 写入种子文件 |
+| `import` / `dump` | 导入 / 导出 TSV 语料 |
+| `export` | 导出离线 HTML 快照 |
+| `newest` | 查看库里最新日期、各站最新 |
+| `vacuum` | 合并碎段（库目录会留 `.bak`） |
+
+### 查询语法
+
+| 写法 | 含义 |
+|---|---|
+| `+必须` | 结果必须包含该词 |
+| `-排除` | 结果不含该词 |
+| `"短语"` | 整串短语匹配 |
+| `site:example.com` | 限定站点 |
+
+> 通用参数 `--db DIR` 指定索引库目录；完整参数见 `./bearweb help`。
 
 ## 当前本地 AI 索引库与产物规模
 
