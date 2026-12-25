@@ -13,7 +13,7 @@ Crawl (爬虫) ──> Parse HTML/links ──> Segmented inverted index ──>
 ## License & Build
 
 - **License**: all self-written code is under the **MIT License**, Copyright (c) 2026 BearSearch; see `LICENSE`.
-- The host binary dynamically links the system OpenSSL (Apache-2.0); third-party attribution is in `THIRD_PARTY-LICENSES.md`.
+- The host binary dynamically links the system OpenSSL (Apache-2.0); third-party attribution is in [THIRD_PARTY-LICENSES.en.md](THIRD_PARTY-LICENSES.en.md).
 - **This repository contains only source, scripts, docs and examples**. Prebuilt binaries (`.so` / `.aar` / ELF) and crawled corpora are not distributed; build them yourself with `build.sh`.
 - **Dependencies**: gcc, libssl-dev, zlib headers, and python3 (used to generate the embedded C headers from HTML templates).
   Debian/Ubuntu: `sudo apt install build-essential libssl-dev zlib1g-dev python3`.

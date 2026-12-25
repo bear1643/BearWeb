@@ -8,7 +8,7 @@ query on the spot, ranks results and returns snippets. It ships a C ABI, a Pytho
 binding, and an Android AAR (three ABI native libraries plus the JNI bridge class).
 
 - Kernel version: **3.99.44** (matches the string returned by `bear_live_version()`)
-- License: MIT (see `LICENSE`); the host build links OpenSSL 3.4.1, Apache-2.0 (see `THIRD_PARTY-LICENSES.md`).
+- License: MIT (see `LICENSE`); the host build links OpenSSL 3.4.1, Apache-2.0 (see [THIRD_PARTY-LICENSES.en.md](../THIRD_PARTY-LICENSES.en.md)).
 
 > This repository is the **source** release: the JNI bridge Java lives in `sdk/jni/java/`,
 > the Android integration example in `sdk/examples/android/`, the C ABI header in

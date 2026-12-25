@@ -1,5 +1,7 @@
 # 第三方组件许可
 
+中文 | [English](THIRD_PARTY-LICENSES.en.md)
+
 BearWeb 自研代码（检索内核、前端模板、壳工程、JNI 桥接、示例脚本）采用
 **MIT License**，Copyright (c) 2026 BearSearch，见根目录 `LICENSE`。
 

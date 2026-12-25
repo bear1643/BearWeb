@@ -1,5 +1,7 @@
 # BearWeb APK 安装与使用说明
 
+中文 | [English](INSTALL-APK.en.md)
+
 ## 安装包
 
 | 包 | 文件名 | 包名 | 离线库 | 用途 |
