@@ -18,7 +18,7 @@ Crawl (爬虫) ──> Parse HTML/links ──> Segmented inverted index ──>
 - **Dependencies**: gcc, libssl-dev, zlib headers, and python3 (used to generate the embedded C headers from HTML templates).
   Debian/Ubuntu: `sudo apt install build-essential libssl-dev zlib1g-dev python3`.
 - **Build**: `./build.sh` produces `bearweb` and `libbearlive.so`; the SDK cross-compile script is `sdk/build_so.sh`.
-- **Docs**: module and search pipeline overview in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md); C ABI and Android examples in [sdk/README-SDK.en.md](sdk/README-SDK.en.md).
+- **Docs**: module and search pipeline overview in [docs/ARCHITECTURE.en.md](docs/ARCHITECTURE.en.md); C ABI and Android examples in [sdk/README-SDK.en.md](sdk/README-SDK.en.md).
 
 ## Quick Start
 
@@ -111,7 +111,7 @@ bearweb.db/
 | `src/ui.html` | Search UI (embedded at build time) |
 | `src/util.c` | Buffer, varint, UTF-8 tokenization, hash |
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full module list, pipeline, and concurrency model.
+See [docs/ARCHITECTURE.en.md](docs/ARCHITECTURE.en.md) for the full module list, pipeline, and concurrency model.
 
 ## Limitations
 
