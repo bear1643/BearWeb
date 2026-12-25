@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" font-family="sans-serif">
+  <rect x="0" y="0" width="1120" height="640" fill="#ffffff"/>
+  <text x="30" y="34" font-size="20" font-weight="700" fill="#16324a">BearWeb 3.99.44 — Architecture Pipeline</text>
+
+  <!-- Stage labels -->
+  <text x="30" y="66" font-size="13" font-weight="600" fill="#2f6fb5">Index build (crawl)</text>
+  <text x="30" y="246" font-size="13" font-weight="600" fill="#2f6fb5">Query &amp; serve</text>
+
+  <!-- Row A: index build -->
+  <g>
+    <rect x="30"  y="80" width="230" height="82" rx="12" fill="#e8f1fb" stroke="#2f6fb5" stroke-width="1.5"/>
+    <text x="145" y="112" text-anchor="middle" font-size="15" font-weight="600" fill="#16324a">Seeds / RSS / Sitemap</text>
+    <text x="145" y="136" text-anchor="middle" font-size="12" fill="#4a6478">crawl.c · rss.c · sitemap.c</text>
+
+    <rect x="280" y="80" width="230" height="82" rx="12" fill="#e8f1fb" stroke="#2f6fb5" stroke-width="1.5"/>
+    <text x="395" y="112" text-anchor="middle" font-size="15" font-weight="600" fill="#16324a">HTTP download</text>
+    <text x="395" y="136" text-anchor="middle" font-size="12" fill="#4a6478">http.c · gzip, redirects</text>
+
+    <rect x="530" y="80" width="230" height="82" rx="12" fill="#e8f1fb" stroke="#2f6fb5" stroke-width="1.5"/>
+    <text x="645" y="112" text-anchor="middle" font-size="15" font-weight="600" fill="#16324a">HTML parse</text>
+    <text x="645" y="136" text-anchor="middle" font-size="12" fill="#4a6478">html.c · title / body / links / date</text>
+
+    <rect x="780" y="80" width="230" height="82" rx="12" fill="#e8f1fb" stroke="#2f6fb5" stroke-width="1.5"/>
+    <text x="895" y="112" text-anchor="middle" font-size="15" font-weight="600" fill="#16324a">Tokenizer</text>
+    <text x="895" y="136" text-anchor="middle" font-size="12" fill="#4a6478">lex.c · CJK bigrams + Latin</text>
+  </g>
+
+  <!-- Arrows row A -->
+  <g stroke="#444" stroke-width="1.6" fill="none">
+    <line x1="260" y1="121" x2="278" y2="121"/>
+    <line x1="510" y1="121" x2="528" y2="121"/>
+    <line x1="760" y1="121" x2="778" y2="121"/>
+  </g>
+  <g fill="#444">
+    <path d="M278,121 l-8,-4 v8 z"/><path d="M528,121 l-8,-4 v8 z"/><path d="M778,121 l-8,-4 v8 z"/>
+  </g>
+
+  <!-- Index sink under tokenizer -->
+  <rect x="780" y="176" width="230" height="60" rx="12" fill="#dcecfb" stroke="#2f6fb5" stroke-width="1.5"/>
+  <text x="895" y="202" text-anchor="middle" font-size="15" font-weight="600" fill="#16324a">Segmented inverted index</text>
+  <text x="895" y="222" text-anchor="middle" font-size="12" fill="#4a6478">segments · postings · mmap</text>
+  <line x1="895" y1="162" x2="895" y2="174" stroke="#444" stroke-width="1.6"/>
+  <path d="M895,174 l-4,-8 h8 z" fill="#444"/>
+
+  <!-- Row B: query & serve -->
+  <g>
+    <rect x="30"  y="260" width="190" height="82" rx="12" fill="#eaf6ec" stroke="#2f8f46" stroke-width="1.5"/>
+    <text x="125" y="292" text-anchor="middle" font-size="15" font-weight="600" fill="#16324a">Query parse</text>
+    <text x="125" y="316" text-anchor="middle" font-size="12" fill="#4a6478">+must  −exclude  "phrase"  site:</text>
+
+    <rect x="238" y="260" width="190" height="82" rx="12" fill="#eaf6ec" stroke="#2f8f46" stroke-width="1.5"/>
+    <text x="333" y="292" text-anchor="middle" font-size="15" font-weight="600" fill="#16324a">Inverted lookup</text>
+    <text x="333" y="316" text-anchor="middle" font-size="12" fill="#4a6478">query.c · candidate docs</text>
+
+    <rect x="446" y="260" width="190" height="82" rx="12" fill="#eaf6ec" stroke="#2f8f46" stroke-width="1.5"/>
+    <text x="541" y="292" text-anchor="middle" font-size="15" font-weight="600" fill="#16324a">BM25 score</text>
+    <text x="541" y="316" text-anchor="middle" font-size="12" fill="#4a6478">k1 = 1.2, b = 0.75</text>
+
+    <rect x="654" y="260" width="190" height="82" rx="12" fill="#eaf6ec" stroke="#2f8f46" stroke-width="1.5"/>
+    <text x="749" y="292" text-anchor="middle" font-size="15" font-weight="600" fill="#16324a">Boost / Dedup</text>
+    <text x="749" y="316" text-anchor="middle" font-size="12" fill="#4a6478">title · freshness · near-dup</text>
+
+    <rect x="862" y="260" width="190" height="82" rx="12" fill="#eaf6ec" stroke="#2f8f46" stroke-width="1.5"/>
+    <text x="957" y="292" text-anchor="middle" font-size="15" font-weight="600" fill="#16324a">Service + Web UI</text>
+    <text x="957" y="316" text-anchor="middle" font-size="12" fill="#4a6478">serve.c · /api/search</text>
+  </g>
+
+  <!-- Arrows row B -->
+  <g stroke="#444" stroke-width="1.6" fill="none">
+    <line x1="220" y1="301" x2="236" y2="301"/>
+    <line x1="428" y1="301" x2="444" y2="301"/>
+    <line x1="636" y1="301" x2="652" y2="301"/>
+    <line x1="844" y1="301" x2="860" y2="301"/>
+  </g>
+  <g fill="#444">
+    <path d="M236,301 l-8,-4 v8 z"/><path d="M444,301 l-8,-4 v8 z"/>
+    <path d="M652,301 l-8,-4 v8 z"/><path d="M860,301 l-8,-4 v8 z"/>
+  </g>
+
+  <!-- Index feeds lookup -->
+  <line x1="895" y1="236" x2="333" y2="258" stroke="#2f6fb5" stroke-width="1.4" stroke-dasharray="6,5" fill="none"/>
+  <path d="M333,258 l7,-7 -2,9 z" fill="#2f6fb5"/>
+
+  <!-- Live thread -->
+  <rect x="30" y="400" width="360" height="96" rx="12" fill="#fdf6e6" stroke="#c98a16" stroke-width="1.5" stroke-dasharray="7,4"/>
+  <text x="210" y="430" text-anchor="middle" font-size="15" font-weight="600" fill="#16324a">Live search — independent thread</text>
+  <text x="210" y="454" text-anchor="middle" font-size="12" fill="#4a6478">live.c · pulls RSS/Atom on the spot</text>
+  <text x="210" y="476" text-anchor="middle" font-size="12" fill="#4a6478">does not read the local index; TTL cache</text>
+  <line x1="390" y1="448" x2="957" y2="344" stroke="#c98a16" stroke-width="1.4" stroke-dasharray="7,4" fill="none"/>
+  <path d="M957,344 l-8,-3 1,9 z" fill="#c98a16"/>
+  <text x="670" y="392" font-size="12" fill="#8a5f0f">/api/live</text>
+
+  <!-- Note -->
+  <text x="30" y="560" font-size="13" fill="#16324a">Built with plain C; links OpenSSL · zlib · pthread. No libcurl / Elasticsearch / Lucene / third-party search API.</text>
+  <text x="30" y="588" font-size="12" fill="#4a6478">Host binary and `libbearlive.so` share the live kernel; Android JNI bridge is in `sdk/jni/java/`.</text>
+</svg>

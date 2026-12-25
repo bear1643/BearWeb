@@ -2,6 +2,8 @@
 
 本文对应源码 `3.99.44`，描述各模块职责、检索链路与并发模型。更基础的上手方式见 [README](../README.md)，对外 C 接口见 [sdk/README-SDK.md](../sdk/README-SDK.md)。
 
+![BearWeb 架构流程](architecture.svg)
+
 ## 总览
 
 ```
