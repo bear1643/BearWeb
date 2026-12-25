@@ -1,5 +1,7 @@
 # 贡献指南
 
+中文 | [English](CONTRIBUTING.en.md)
+
 感谢你关注 BearWeb。下面是参与开发、提交改动前需要知道的约定。
 
 ## 构建与本地自检

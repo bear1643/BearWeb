@@ -132,4 +132,4 @@ The live-search kernel can be packaged as a standalone SDK: a Linux x86_64 host 
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Submissions are contributed under the MIT License in `LICENSE`.
+See [CONTRIBUTING.en.md](CONTRIBUTING.en.md). Submissions are contributed under the MIT License in `LICENSE`.
