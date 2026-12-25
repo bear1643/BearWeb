@@ -16,6 +16,7 @@
 - **依赖**：gcc、libssl-dev、zlib 开发头文件、python3（用于由 HTML 模板生成内嵌头文件）。
   Debian/Ubuntu：`sudo apt install build-essential libssl-dev zlib1g-dev python3`。
 - **构建**：`./build.sh` 生成 `bearweb` 与 `libbearlive.so`；SDK 交叉编译脚本见 `sdk/build_so.sh`。
+- **文档**：模块与检索链路见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)；对外 C 接口与 Android 示例见 [sdk/README-SDK.md](sdk/README-SDK.md)。
 
 ## 快速开始
 
