@@ -18,7 +18,7 @@ Crawl (爬虫) ──> Parse HTML/links ──> Segmented inverted index ──>
 - **Dependencies**: gcc, libssl-dev, zlib headers, and python3 (used to generate the embedded C headers from HTML templates).
   Debian/Ubuntu: `sudo apt install build-essential libssl-dev zlib1g-dev python3`.
 - **Build**: `./build.sh` produces `bearweb` and `libbearlive.so`; the SDK cross-compile script is `sdk/build_so.sh`.
-- **Docs**: module and search pipeline overview in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md); C ABI and Android examples in [sdk/README-SDK.md](sdk/README-SDK.md).
+- **Docs**: module and search pipeline overview in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md); C ABI and Android examples in [sdk/README-SDK.en.md](sdk/README-SDK.en.md).
 
 ## Quick Start
 
@@ -125,7 +125,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full module list, pipel
 
 ## Android SDK / AAR
 
-The live-search kernel can be packaged as a standalone SDK: a Linux x86_64 host `.so`, Android `.so` for `arm64-v8a` / `armeabi-v7a` / `x86_64`, and an AAR carrying the three ABI native libraries plus the JNI bridge class `com.bearweb.live.BearLive`. See [sdk/README-SDK.md](sdk/README-SDK.md) for integration, C ABI, Python ctypes example, and known limits; the cross-compile script and JNI bridge source are in `sdk/`.
+The live-search kernel can be packaged as a standalone SDK: a Linux x86_64 host `.so`, Android `.so` for `arm64-v8a` / `armeabi-v7a` / `x86_64`, and an AAR carrying the three ABI native libraries plus the JNI bridge class `com.bearweb.live.BearLive`. See [sdk/README-SDK.en.md](sdk/README-SDK.en.md) for integration, C ABI, Python ctypes example, and known limits; the cross-compile script and JNI bridge source are in `sdk/`.
 
 - The host `.so` exports only 4 C functions; the Android `.so` additionally exports 3 `Java_com_bearweb_live_BearLive_*` JNI methods.
 - This environment has no Android device/emulator; the Android `.so` and AAR are checked only by static build, architecture/dependency/symbol read-back, and have not been verified on a device.

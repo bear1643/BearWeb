@@ -1,5 +1,7 @@
 # BearWeb Live SDK — 3.99.44
 
+中文 | [English](README-SDK.en.md)
+
 BearWeb 实时检索内核（`libbearlive.so`）的对外分发包。不依赖本地索引：并发拉取各站
 RSS/Atom，当场匹配关键词、排名、出摘要。提供 C ABI、Python ctypes 绑定与 Android
 AAR（含三 ABI 原生库与 JNI 桥接类）。
